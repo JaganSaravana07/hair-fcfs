@@ -249,6 +249,7 @@ h1,h2,h3{font-family:var(--ff-head);color:var(--ink);letter-spacing:-.02em;line-
 /* doctor */
 .doc{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
 .doc>*{min-width:0}
+.doc.doc-solo{grid-template-columns:1fr;max-width:820px}
 .doc-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;gap:18px;align-items:center;margin-top:22px;box-shadow:var(--sh-sm)}
 .doc-card img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;background:var(--brand-mist);border:3px solid var(--brand-pale)}
 .doc-card b{display:block;font-family:var(--ff-head);font-size:1.1rem;color:var(--ink)}
@@ -694,10 +695,9 @@ h1,h2,h3{font-family:var(--ff-head);color:var(--ink);letter-spacing:-.02em;line-
 </section>
 
 <section class="sec soft" id="doctor" aria-labelledby="doc-title">
-  <div class="container doc">
-    <div><div class="vid" id="docVid"></div></div>
+  <div class="container doc doc-solo">
     <div>
-      <div class="eyebrow">Doctor Session</div>
+      <div class="eyebrow">Our Medical Director</div>
       <h2 class="h2" id="doc-title">Your Questions, <span>Answered By Our Doctor</span></h2>
       <p class="sub">Our Medical Director leads every hair plan at Maynee, from the scalp assessment to your last session.</p>
       <div class="doc-card"><img src="https://maynee.in/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-05-at-11.56.40-AM-1.webp" alt="Dr. Murali K, Medical Director of Maynee" width="84" height="84" loading="lazy" decoding="async"><p><b>Dr. Murali K</b><small>Medical Director &amp; Consultant Plastic Surgeon</small><span>15+ years of surgical experience. Leads clinical standards across all 8 Maynee clinics.</span></p></div>
@@ -841,7 +841,6 @@ h1,h2,h3{font-family:var(--ff-head);color:var(--ink);letter-spacing:-.02em;line-
     COMPLIMENTARY: 'Growth factor concentrate prepared from a small blood sample, about 45 to 60 minutes per session. Free with the package.',
     NOT_INCLUDED: ['Hair transplant and other hair treatments outside this package', 'Treatment of areas with long-term, fully inactive follicles, where a transplant may suit better']
   };
-  var DOCTOR_VIDEO = { url: '', tag: 'Doctor Session', title: 'Dr. Murali K on hair restoration at Maynee', who: 'Medical Director, Maynee' };
   /* ===================================================================== */
 
   var CLINICS = [
@@ -980,7 +979,6 @@ h1,h2,h3{font-family:var(--ff-head);color:var(--ink);letter-spacing:-.02em;line-
   }
   var vs = VIDEOS.filter(function (v) { return v; });
   $('vidGrid').innerHTML = '<div class="main">' + vidHTML(vs[0], true) + '</div><div class="side">' + vs.slice(1).map(function (v) { return vidHTML(v); }).join('') + '</div>';
-  $('docVid').outerHTML = vidHTML(DOCTOR_VIDEO);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-yt]'); if (!b || !b.dataset.yt) return;
     var f = document.createElement('iframe');
